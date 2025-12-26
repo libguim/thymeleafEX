@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <!-- 1. Stream 방식 -->
+    <div>[[${strList}]]</div>
+    <div th:text="${strList}"></div>
+    <ul>
+        <li th:each="str:${strList}">[[${str}]]</li>
+    </ul>
+    <ul>
+        <th:block th:each="str:${strList}">
+            <li>[[${str}]]</li>
+        </th:block>
+    </ul>
+<!--    <script th:inline="javascript">-->
+<!--        const list=[[${strList}]]-->
+<!--        console.log(list)-->
+<!--    </script>-->
+
+    <!--  3. HashMap  -->
+    <div th:text="${maps}"></div>
+    <div>[[${maps}]]</div>
+    <div th:text="${maps.홍길동}"></div>
+
+    <!--  4. SampleDTO  -->
+    <div>[[${sampleDTO}]]</div>
+    <div th:text="${sampleDTO}"></div>
+    <div>[[${sampleDTO.name}]]</div>
+    <div>[[${sampleDTO.age}]]</div>
+    <div>[[${sampleDTO.gender}]]</div>
+
+    <script th:inline="javascript">
+        const list=[[${strList}]]
+        const map=[[${maps}]]
+        const dto=[[${sampleDTO}]]
+        console.log(list)
+        console.log(map)
+        console.log(dto)
+    </script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+[[${types}]] : [[${age}]]
+<ul>
+    <li th:each="type:${types}">
+        <span>[[${type}]]</span>
+    </li>
+</ul>
+</body>
+</html>
